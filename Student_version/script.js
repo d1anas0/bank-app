@@ -40,9 +40,8 @@ btnLogin.addEventListener('click', e => {
   if (Number(inputLoginPin.value) === currentAccount?.pin) {
     // display UI and message
     containerApp.style.opacity = 1;
-    labelWelcome.textContent = `Welcome back, ${
-      currentAccount.owner.split(' ')[0]
-    }`;
+    labelWelcome.textContent = `Welcome back, ${currentAccount.owner.split(' ')[0]
+      }`;
     displayTransactions(currentAccount.movements);
   } else {
     containerApp.style.opacity = 0;

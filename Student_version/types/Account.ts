@@ -4,4 +4,5 @@ export interface Account {
     interestRate: number;
     pin: number;
     username?: string
+    balance?: number;
 }

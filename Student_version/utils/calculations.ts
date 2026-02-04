@@ -5,7 +5,10 @@ import {
   labelSumInterest,
 } from './elements.js';
 
-export const calculateDisplayBalance = account => {
+
+import type { Account } from '../types/Account.js';
+
+export const calculateDisplayBalance = (account: Account): number => {
   account.balance = account.movements.reduce(
     (account, movement) => account + movement,
     0
@@ -15,7 +18,7 @@ export const calculateDisplayBalance = account => {
   return account.balance;
 };
 
-export const calcDisplaySummaries = transactions => {
+export const calcDisplaySummaries = (transactions: Account): void => {
   // Deposits
   const incomes = transactions.movements
     .filter(mov => mov > 0)
