@@ -7,21 +7,29 @@ import {
 import { accounts } from '../utils/data.js';
 import { currentAccount } from '../script.js';
 
-export const closeAccount = () => {
-  btnClose.addEventListener('click', e => {
+import type { Account } from '../types/Account.js';
+
+export const closeAccount = (): void => {
+  btnClose.addEventListener('click', (e: Event) => {
     e.preventDefault();
 
-    if (
-      inputCloseUsername.value === currentAccount.username &&
-      Number(inputClosePin.value) === currentAccount.pin
+    if (!currentAccount) {
+      console.log('Please ensure you are logged in to close your account');
+      return;
+    }
+
+    const loggedInAccount = currentAccount;
+
+    if (inputCloseUsername.value === loggedInAccount.username &&
+      Number(inputClosePin.value) === loggedInAccount.pin
     ) {
       const index = accounts.findIndex(
-        account => account.username === currentAccount.username
+        (account: Account) => account.username === loggedInAccount.username
       );
       console.log('Close this account:', index, [...accounts]);
       accounts.splice(index, 1);
       console.log('remaining accounts -', accounts);
-      containerApp.style.opacity = 0;
+      containerApp.style.opacity = "0";
     } else {
       alert('incorrect details entered');
     }

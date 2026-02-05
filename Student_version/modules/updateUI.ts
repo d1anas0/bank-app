@@ -4,7 +4,10 @@ import {
 } from '../utils/calculations.js';
 import { displayTransactions } from './displayTransactions.js';
 
-export const updateUI = currentAccount => {
+
+import type { Account } from '../types/Account.js';
+
+export const updateUI = (currentAccount: Account): void => {
   calculateDisplayBalance(currentAccount);
   calcDisplaySummaries(currentAccount);
   displayTransactions(currentAccount.movements);

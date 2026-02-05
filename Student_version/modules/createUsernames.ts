@@ -1,8 +1,9 @@
-import { accounts } from '../utils/data.js';
+import type { Account } from '../types/Account.js'
 
-export const createUsernames = () => {
+
+export const createUsernames = (accounts: Account[]): void => {
   // usernames = initials only, in lower case
-  const usernames = accounts.forEach(account => {
+  const usernames = accounts.forEach((account: Account) => {
     account.username = account.owner
       .toLowerCase()
       .split(' ')
